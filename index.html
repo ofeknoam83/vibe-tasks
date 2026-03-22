@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <!--
+    ____                  __          _ __
+   / __ \___  _________  / /__  _  __(_) /___  __
+  / /_/ / _ \/ ___/ __ \/ / _ \| |/_/ / __/ / / /
+ / ____/  __/ /  / /_/ / /  __/>  </ / /_/ /_/ /
+/_/    \___/_/  / .___/_/\___/_/|_/_/\__/\__, /
+               /_/                      /____/
+    ______                            __
+   / ____/___  ____ ___  ____  __  __/ /____  _____
+  / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+ / /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+ \____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                      /_/
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 משימות וייב קודינג</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font: 'Rubik', sans-serif;
+      --bg: #f0f4ff;
+      --surface: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --text-faint: #9ca3af;
+      --border: #e5e7eb;
+      --blue: #4f46e5;
+      --blue-light: #eef2ff;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --green: #059669;
+      --green-light: #ecfdf5;
+      --orange: #ea580c;
+      --orange-light: #fff7ed;
+      --pink: #db2777;
+      --yellow: #ca8a04;
+      --yellow-light: #fefce8;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+
+      --w1: #4f46e5; --w1bg: #eef2ff;
+      --w2: #7c3aed; --w2bg: #f5f3ff;
+      --w3: #059669; --w3bg: #ecfdf5;
+      --w4: #ea580c; --w4bg: #fff7ed;
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      direction: rtl;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+      padding: 36px 20px 44px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .header-emoji { font-size: 48px; display: block; margin-bottom: 8px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .header h1 { font-size: clamp(26px, 5vw, 38px); font-weight: 800; margin-bottom: 6px; }
+    .header p { font-size: 15px; opacity: 0.9; font-weight: 300; }
+
+    /* PROGRESS */
+    .progress-wrap { max-width: 800px; margin: -24px auto 0; padding: 0 16px; position: relative; z-index: 2; }
+    .progress-card { background: var(--surface); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow-lg); }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+    .progress-count { color: var(--blue); }
+    .progress-bar { height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #4f46e5, #7c3aed, #db2777); border-radius: 5px; transition: width 0.5s; width: 0%; }
+
+    /* MAIN */
+    .main { max-width: 800px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    /* WEEK */
+    .week { margin-bottom: 32px; }
+    .week-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 20px; border-radius: 20px;
+      font-weight: 700; font-size: 16px; color: white;
+      margin-bottom: 16px;
+    }
+    .w1 .week-label { background: var(--w1); }
+    .w2 .week-label { background: var(--w2); }
+    .w3 .week-label { background: var(--w3); }
+    .w4 .week-label { background: var(--w4); }
+
+    /* TASK CARD */
+    .task-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-right: 5px solid transparent;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .task-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+    .w1 .task-card { border-right-color: var(--w1); }
+    .w2 .task-card { border-right-color: var(--w2); }
+    .w3 .task-card { border-right-color: var(--w3); }
+    .w4 .task-card { border-right-color: var(--w4); }
+
+    .task-header {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .task-check {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2.5px solid var(--border);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .task-card.done .task-check { background: var(--green); border-color: var(--green); }
+    .task-card.done .task-check::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+    .task-card.done .task-name { text-decoration: line-through; opacity: 0.5; }
+
+    .task-info { flex: 1; min-width: 0; }
+    .task-num { font-size: 12px; font-weight: 600; color: var(--text-faint); }
+    .task-name { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .task-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .task-arrow { color: var(--text-faint); font-size: 20px; transition: transform 0.3s; flex-shrink: 0; }
+    .task-card.open .task-arrow { transform: rotate(90deg); }
+
+    /* TAGS */
+    .task-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+    .tag-math { background: #fef3c7; color: #92400e; }
+    .tag-game { background: #fce7f3; color: #9d174d; }
+    .tag-product { background: #e0e7ff; color: #3730a3; }
+    .tag-design { background: #d1fae5; color: #065f46; }
+    .tag-data { background: #cffafe; color: #155e75; }
+    .tag-api { background: #ede9fe; color: #5b21b6; }
+
+    /* TASK BODY - EXPANDED */
+    .task-body {
+      display: none;
+      padding: 0 22px 24px;
+    }
+    .task-card.open .task-body { display: block; }
+
+    .divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+
+    /* SECTION BLOCKS */
+    .section-block {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .section-icon { font-size: 18px; }
+
+    /* STEP LIST - THE MAIN EVENT */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+    }
+    .step {
+      counter-increment: step;
+      position: relative;
+      padding: 16px 18px 16px 18px;
+      padding-right: 60px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: white;
+    }
+    .w1 .step::before { background: var(--w1); }
+    .w2 .step::before { background: var(--w2); }
+    .w3 .step::before { background: var(--w3); }
+    .w4 .step::before { background: var(--w4); }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* PROMPT BOX - what to type */
+    .prompt-box {
+      background: #1e1e2e;
+      color: #a6e3a1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 10px 0;
+      direction: rtl;
+      font-family: var(--font);
+      position: relative;
+      white-space: pre-wrap;
+    }
+    .prompt-box::before {
+      content: '📋 העתק והדבק בצ׳אט:';
+      display: block;
+      color: #cba6f7;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .prompt-box .copy-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #cba6f7;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .prompt-box .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+    /* CHECK BOX - what you should see */
+    .check-box {
+      background: var(--green-light);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .check-box::before {
+      content: '👀 מה צריך לקרות:';
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
+    /* WARNING BOX */
+    .warn-box {
+      background: var(--yellow-light);
+      border: 1.5px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .warn-box::before {
+      content: '⚠️ שים לב:';
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    /* TIP BOX */
+    .tip-box {
+      background: var(--blue-light);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .tip-box::before {
+      content: '💡 טיפ:';
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      color: #3730a3;
+      margin-bottom: 4px;
+    }
+
+    /* CONCEPT BOX */
+    .concept-box {
+      background: var(--purple-light);
+      border: 1.5px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .concept-box-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #5b21b6;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* LEARN GRID */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .learn-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; padding: 8px 12px;
+      background: #f9fafb; border-radius: 8px;
+    }
+
+    /* SUBMIT LINK SECTION */
+    .submit-section {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 8px;
+    }
+    .submit-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .submit-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .submit-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: var(--font);
+      direction: ltr;
+      text-align: left;
+      background: white;
+      transition: border-color 0.2s;
+    }
+    .submit-input:focus { outline: none; border-color: var(--green); }
+    .submit-input::placeholder { color: #9ca3af; direction: rtl; text-align: right; }
+    .submit-btn {
+      padding: 10px 20px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .submit-btn:hover { background: #047857; }
+    .submit-btn:active { transform: scale(0.97); }
+
+    /* LINK SAVED STATE */
+    .link-saved {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: white;
+      border-radius: 10px;
+      border: 1.5px solid #a7f3d0;
+    }
+    .link-saved a {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      direction: ltr;
+      word-break: break-all;
+      flex: 1;
+    }
+    .link-saved a:hover { text-decoration: underline; }
+    .link-remove {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      border-radius: 6px;
+      line-height: 1;
+    }
+    .link-remove:hover { color: #ef4444; background: #fef2f2; }
+
+    /* LINK BADGE ON HEADER */
+    .link-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-light);
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-top: 4px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .link-badge:hover { background: #d1fae5; }
+
+    /* DAD PANEL */
+    .dad-toggle {
+      display: none;
+      margin: 16px auto 0;
+      padding: 8px 22px;
+      background: rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dad-toggle.visible { display: inline-flex; align-items: center; gap: 6px; }
+    .dad-toggle:hover { background: rgba(255,255,255,0.3); }
+
+    .dad-panel {
+      display: none;
+      max-width: 800px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+    .dad-panel.open { display: block; }
+    .dad-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .dad-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dad-list { list-style: none; }
+    .dad-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .dad-item:last-child { border-bottom: none; }
+    .dad-item-icon { font-size: 18px; flex-shrink: 0; }
+    .dad-item-info { flex: 1; min-width: 0; }
+    .dad-item-name { font-weight: 600; }
+    .dad-item-link {
+      color: var(--green);
+      font-size: 13px;
+      text-decoration: none;
+      direction: ltr;
+      word-break: break-all;
+    }
+    .dad-item-link:hover { text-decoration: underline; }
+    .dad-item-check { color: var(--green); font-size: 18px; }
+    .dad-item-pending { color: var(--text-faint); font-size: 13px; }
+    .dad-empty { color: var(--text-muted); font-size: 14px; text-align: center; padding: 12px; }
+
+    /* FOOTER */
+    .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-faint); }
+    .footer a { color: var(--text-faint); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .header { padding: 24px 14px 32px; }
+      .main { padding: 20px 12px 40px; }
+      .task-header { padding: 14px 16px; gap: 10px; }
+      .task-body { padding: 0 16px 20px; }
+      .step { padding: 14px 14px 14px 14px; padding-right: 52px; font-size: 14px; }
+      .learn-grid { grid-template-columns: 1fr; }
+      .task-desc { display: none; }
+      .submit-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <span class="header-emoji">🚀</span>
+  <h1>משימות וייב קודינג</h1>
+  <p>3 משימות בשבוע · 12 משימות בחודש · מאפס למוצרים אמיתיים</p>
+  <button class="dad-toggle" id="dadToggle" onclick="toggleDadPanel()">👨‍💻 סיכום לאבא</button>
+</header>
+
+<div class="dad-panel" id="dadPanel">
+  <div class="dad-card" id="dadContent"></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-card">
+    <div class="progress-top">
+      <span>ההתקדמות שלי</span>
+      <span class="progress-count" id="progressText">0 / 12</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+  </div>
+</div>
+
+<main class="main" id="app"></main>
+
+<footer class="footer">
+  <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+</footer>
+
+<script>
+// ═══════════════════════════════════════
+// TASKS DATA
+// ═══════════════════════════════════════
+const TASKS = [
+// ─── WEEK 1 ───
+{
+  id:1, week:1, weekName:"שבוע 1: ההתחלה - מכירים את base44",
+  date:"יום א׳ · 23.3",
+  title:"🏎️ כרטיס שחקן פורמולה 1",
+  desc:"בניית כרטיס שחקן אינטראקטיבי של הנהג האהוב עליך",
+  tags:["product","design"],
+  learn:["מה זה base44","איך נותנים הוראות","מה זה דף אינטרנט","עיצוב בסיסי"],
+  concepts:[
+    {title:"🌐 מה זה דף אינטרנט?", text:`כל אתר שאתה רואה בדפדפן (גוגל, יוטיוב, F1 TV) בנוי מ"דפים". כל דף אומר לדפדפן מה להציג: טקסט, תמונות, כפתורים, צבעים.`},
+    {title:"🤖 מה זה וייב קודינג?", text:`במקום לכתוב קוד בעצמנו, אנחנו מסבירים למחשב מה אנחנו רוצים - והוא בונה בשבילנו! כמו שאומרים לשף מה רוצים לאכול, והוא מבשל. אתה המהנדס הראשי - המחשב הוא הצוות שלך.`}
+  ],
+  steps:[
+    {
+      title: "פתח את base44",
+      text: `לך לאתר <strong>base44.com</strong> ולחץ על <strong>"Start Building"</strong> (התחל לבנות).
+אם אין לך חשבון - תירשם עם המייל שלך.`,
+      check: "אתה רואה מסך עם תיבת צ'אט (צ'אט = שיחה) שבו אתה יכול לכתוב הוראות."
+    },
+    {
+      title: "כתוב את ההוראה הראשונה שלך",
+      text: `בתיבת הצ'אט, <strong>העתק והדבק</strong> את הטקסט הבא:`,
+      prompt: `בנה לי כרטיס שחקן של נהג פורמולה 1.
+
+הכרטיס צריך לכלול:
+- שם הנהג: Max Verstappen
+- מספר: 1
+- קבוצה: Red Bull Racing
+- מדינה: הולנד 🇳🇱
+- אלופות עולם: 4
+- נצחונות: 63
+- פוול פוזישנים: 40
+
+עיצוב:
+- רקע כהה (כחול כהה של Red Bull)
+- מספר הנהג ענק ברקע בשקיפות
+- טקסט לבן
+- פס אדום למעלה
+- פינות מעוגלות וצל
+- כשמעבירים עכבר הכרטיס מתרומם קצת`,
+      warn: "אתה יכול לשנות את הנהג לנהג האהוב עליך! למשל: Lando Norris, Charles Leclerc, Lewis Hamilton. שנה את הפרטים בהתאם.",
+      check: "base44 מתחיל לבנות. אחרי כמה שניות אתה רואה כרטיס שחקן מעוצב עם פרטי הנהג."
+    },
+    {
+      title: "שנה ותקן",
+      text: `אם משהו לא נראה מושלם - כתוב בצ'אט מה לשנות:`,
+      prompt: `שנה את העיצוב:
+- תגדיל את מספר הנהג
+- תוסיף אמוג'י 🏎️ ליד השם
+- תוסיף אנימציה שהכרטיס נכנס מהצד כשהדף נטען`,
+      check: "הכרטיס השתנה! ככה עובד וייב קודינג - אתה אומר מה לשנות והמחשב משנה."
+    },
+    {
+      title: "הוסף סטטיסטיקות",
+      text: `בוא נוסיף עוד חלק מגניב:`,
+      prompt: `הוסף מתחת לכרטיס:
+- 3 מד-מהירות (gauge) עגולים שמראים:
+  1. "מהירות" - 95/100 (צבע אדום)
+  2. "עקביות" - 90/100 (צבע כחול)
+  3. "הגנה" - 88/100 (צבע ירוק)
+- כל מד עם אנימציה שהוא מתמלא בטעינת הדף
+- מתחת למדים: טקסט "🏆 דירוג כולל: 91/100"`,
+      check: "יש 3 עיגולים עם אנימציות שמראים סטטיסטיקות."
+    },
+    {
+      title: "פרסם!",
+      text: `לחץ על <strong>"Publish"</strong> (פרסם) בפינה העליונה.
+<br><br>
+base44 ייתן לך <strong>קישור</strong>. שלח אותו למישהו כדי להראות מה בנית!`,
+      check: "יש לך קישור שעובד! כל אחד שלוחץ עליו רואה את כרטיס השחקן."
+    }
+  ]
+},
+{
+  id:2, week:1,
+  date:"יום ג׳ · 25.3",
+  title:"➗ מחשבון פיט סטופ",
+  desc:"מחשבון חילוק ארוך בסגנון פורמולה 1",
+  tags:["math","product"],
+  learn:["קלט ופלט","חישובים","הצגת שלבים","חילוק ארוך"],
+  concepts:[
+    {title:"📥 מה זה קלט ופלט?", text:`<strong>קלט (Input)</strong> = מה שהמשתמש מכניס. למשל: מספר הקפות ומספר דקות.<br><strong>פלט (Output)</strong> = מה שהמחשב מציג. למשל: זמן ממוצע לכל הקפה.`},
+    {title:"➗ תזכורת - חילוק ארוך", text:`156 ÷ 12:<br>• כמה פעמים 12 נכנס ב-15? → 1 (כי 1×12=12). רושמים 1.<br>• 15-12=3. מורידים 6 → 36.<br>• כמה פעמים 12 נכנס ב-36? → 3 (כי 3×12=36). רושמים 3.<br>• 36-36=0. סיימנו! <strong>תשובה: 13</strong>`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש ב-base44",
+      text: `חזור ל-<strong>base44.com</strong>.
+<br>לחץ על <strong>"+"</strong> או <strong>"New App"</strong> כדי להתחיל פרויקט חדש.`,
+      check: "אתה רואה תיבת צ'אט ריקה, מוכנה להוראות חדשות."
+    },
+    {
+      title: "בנה את המחשבון",
+      text: `העתק והדבק בצ'אט:`,
+      prompt: `בנה לי מחשבון חילוק ארוך בסגנון פורמולה 1.
+
+כותרת: "🏎️ מחשבון פיט סטופ - חילוק ארוך"
+
+מה צריך להיות:
+- שתי תיבות קלט: "מספר ראשון" ו"לחלק ב-"
+- כפתור "חשב! 🏁" בסגנון דגל מרוצים
+- כשלוחצים "חשב" - מראה את כל השלבים של החילוק הארוך, כמו שעושים על דף במחברת
+- כל שלב בשורה נפרדת: כמה פעמים המחלק נכנס, מה הכפל, מה השארית
+- בסוף: התשובה בגדול עם אייקון גביע 🏆
+- אם יש שארית, הראה אותה בצד
+
+עיצוב:
+- צבעים כהים עם אדום (סגנון F1)
+- כל שלב בכרטיסייה
+- אנימציה שהשלבים נכנסים אחד אחד`,
+      check: "יש מחשבון עם 2 תיבות, כפתור, ואזור שמראה שלבים."
+    },
+    {
+      title: "בדוק עם דוגמה",
+      text: `הכנס: <strong>156 ÷ 12</strong>.
+<br>התשובה צריכה להיות <strong>13</strong>. בדוק שהשלבים הגיוניים.`,
+      warn: "אם השלבים לא נראים נכון, כתוב בצ'אט: \"השלבים של החילוק לא נכונים. תתקן את הלוגיקה. 156÷12 צריך לתת 13.\""
+    },
+    {
+      title: "הוסף דוגמאות F1",
+      text: `כתוב בצ'אט:`,
+      prompt: `הוסף 3 כפתורים עם דוגמאות מוכנות בנושא F1:
+- "305 קילומטר ÷ 58 הקפות" (אורך הקפה)
+- "156 נקודות ÷ 12 מרוצים" (ממוצע נקודות למרוץ)
+- "5765 שניות ÷ 44 הקפות" (זמן ממוצע להקפה)
+
+כשלוחצים על כפתור דוגמה זה ממלא ומחשב מיד.`,
+      check: "יש 3 כפתורים בנושא F1. כשלוחצים - התשובות מחושבות."
+    },
+    {
+      title: "בדוק וסיים",
+      text: `נסה עוד מספרים:
+<br>• 20 ÷ 4 = 5 ✓
+<br>• 100 ÷ 7 = 14 שארית 2 ✓
+<br>• 1000 ÷ 8 = 125 ✓
+<br><br>אם הכל עובד - לחץ <strong>"Publish"</strong>!`,
+      tip: "בפורמולה 1 עושים חישובים כל הזמן: זמני הקפות, צריכת דלק, אסטרטגיית פיט סטופ. הכל מתמטיקה!"
+    }
+  ]
+},
+{
+  id:3, week:1,
+  date:"יום ה׳ · 27.3",
+  title:"🥊 משחק תגובה - Muay Thai Reflex",
+  desc:"משחק תגובה מהירה בסגנון אגרוף תאילנדי!",
+  tags:["game"],
+  learn:["לוגיקה (if/else)","מספרים אקראיים","אינטראקציה","ספירה ומעקב"],
+  concepts:[
+    {title:"🧠 מה זה לוגיקה (if/else)?", text:`לוגיקה = כללים שהמחשב עוקב אחריהם:<br>• <strong>אם</strong> לחצת בזמן → "+10 נקודות!"<br>• <strong>אם</strong> פספסת → "Game Over!"<br>• <strong>אם</strong> הגעת ל-100 → "🏆 אלוף!"<br><br>זה נקרא <strong>if/else</strong> וזה אחד הדברים הכי חשובים בתכנות!`},
+    {title:"⏱️ מה זה טיימר?", text:`טיימר = שעון עצר שהמחשב מפעיל. אפשר למדוד כמה מהר לחצת, או לבקש מהמחשב לעשות משהו אחרי X שניות.`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44, לחץ <strong>"+"</strong> כדי להתחיל פרויקט חדש.`,
+      check: "אתה רואה תיבת צ'אט ריקה."
+    },
+    {
+      title: "בנה את המשחק",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי משחק תגובה מהירה בסגנון Muay Thai.
+
+חוקי המשחק:
+- מופיע על המסך דמות לוחם 🥊
+- כל כמה שניות (אקראי, בין 1 ל-3 שניות) מופיע סימן מתקפה: 👊 (אגרוף) או 🦵 (בעיטה) או 🦶 (בעיטת ברך)
+- השחקן צריך ללחוץ על כפתור מתאים כמה שהכי מהר:
+  - כפתור "חסום" 🛡️ לאגרוף
+  - כפתור "התחמק" ↩️ לבעיטה
+  - כפתור "תפוס" ✋ לבעיטת ברך
+- אם לחץ נכון בפחות מ-2 שניות: +10 נקודות
+- אם לחץ נכון בפחות משנייה: +20 נקודות (תגובה מהירה!)
+- אם לחץ לא נכון או שעבר הזמן: -1 חיים (מתחילים עם 3 חיים ❤️❤️❤️)
+- כש-0 חיים: Game Over עם ניקוד סופי
+
+מסכים:
+- מסך פתיחה: "🥊 Muay Thai Reflex" + כפתור "להתחיל אימון"
+- מסך משחק: ניקוד, חיים, ואזור המתקפה
+- מסך סיום: "🏆 ניקוד: X" + דירוג + כפתור "אימון נוסף"
+
+דירוג:
+- מעל 200: "🥇 מאסטר מואי תאי!"
+- 100-200: "🥈 לוחם מנוסה"
+- מתחת ל-100: "🥉 מתחיל, המשך להתאמן!"
+
+עיצוב:
+- רקע שחור עם אדום
+- אנימציות מתקפה
+- כפתורים גדולים וברורים`,
+      check: "יש מסך פתיחה. כשלוחצים 'להתחיל אימון' - מופיעות מתקפות ו-3 כפתורים."
+    },
+    {
+      title: "שחק ובדוק",
+      text: `שחק ובדוק:
+<br>• מתקפות מופיעות אקראית? ✓
+<br>• לחיצה נכונה נותנת נקודות? ✓
+<br>• לחיצה לא נכונה מורידה חיים? ✓
+<br>• Game Over כשנגמרים החיים? ✓
+<br>• הדירוג בסוף מתאים? ✓`,
+      warn: "אם הכפתורים לא מגיבים, כתוב: \"הכפתורים לא עובדים. תוודא שכל כפתור מחובר לפעולה הנכונה.\""
+    },
+    {
+      title: "אתגר אישי!",
+      text: `נסה להגיע ל-200 נקודות ולקבל דירוג "מאסטר מואי תאי"!
+<br><br>
+כשסיימת - <strong>Publish</strong> ושלח לחברים!`,
+      tip: "במואי תאי אמיתי, זמן תגובה הוא הכל. הלוחמים הכי טובים מגיבים ב-0.2 שניות! המשחק הזה מאמן בדיוק את זה."
+    }
+  ]
+},
+
+// ─── WEEK 2 ───
+{
+  id:4, week:2, weekName:"שבוע 2: עיצוב ומבנה",
+  date:"יום א׳ · 30.3",
+  title:"⚽ כרטיס הרכב - FC Barcelona",
+  desc:"דף הרכב אינטראקטיבי של ברצלונה עם שחקנים",
+  tags:["design","product"],
+  learn:["עיצוב (CSS)","אנימציות","פריסת עמוד","עיצוב לטלפון"],
+  concepts:[
+    {title:"🎨 מה זה עיצוב?", text:`עיצוב = איך דברים נראים ומרגישים. כללים בסיסיים:<br>• <strong>2-3 צבעים בלבד</strong> - כמו ברצלונה: כחול-אדום!<br>• <strong>רווחים</strong> - צריך מרחק בין דברים. צפוף = לא נעים<br>• <strong>מרכוז</strong> - דברים מסודרים = מקצועי`},
+    {title:"📱 מה זה רספונסיבי?", text:`רספונסיבי = העיצוב מתאים את עצמו לגודל המסך. מסך גדול = דברים אחד ליד השני. מסך קטן (טלפון) = דברים אחד מתחת לשני.`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק, מוכן להוראות."
+    },
+    {
+      title: "בנה את דף ההרכב",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי דף הרכב אינטראקטיבי של FC Barcelona.
+
+למעלה:
+- סמל ברצלונה (אפשר אמוג'י ⚽ גדול) + כותרת "FC Barcelona 2025/26"
+- רקע גרדיאנט כחול-אדום (צבעי ברצלונה: #004D98 כחול, #A50044 אדום)
+
+מגרש:
+- ציור מגרש כדורגל ירוק
+- 11 עיגולים על המגרש בסידור 4-3-3
+- בכל עיגול מספר השחקן
+- כשלוחצים על עיגול - מופיע כרטיס שחקן עם: שם, מספר, עמדה, מדינה
+
+השחקנים (4-3-3):
+- שוער: 1 Ter Stegen 🇩🇪
+- הגנה: 23 Koundé 🇫🇷, 4 Araújo 🇺🇾, 5 Iñigo 🇪🇸, 3 Balde 🇪🇸
+- קישור: 8 Pedri 🇪🇸, 6 Gavi 🇪🇸, 21 De Jong 🇳🇱
+- התקפה: 11 Raphinha 🇧🇷, 9 Lewandowski 🇵🇱, 19 Lamine Yamal 🇪🇸
+
+עיצוב:
+- אנימציה כשעיגול שחקן מתמלא
+- כרטיסי שחקן עם צל ואנימציית כניסה
+- טיפוגרפיה נקייה`,
+      check: "יש מגרש ירוק עם עיגולי שחקנים. כשלוחצים על שחקן - מופיע כרטיס."
+    },
+    {
+      title: "הוסף סטטיסטיקות",
+      text: `כתוב בצ'אט:`,
+      prompt: `הוסף לכל כרטיס שחקן סטטיסטיקות עם פסים מתמלאים:
+- מהירות (0-100)
+- כושר (0-100)
+- טכניקה (0-100)
+- הגנה (0-100)
+
+Lamine Yamal: מהירות 92, כושר 80, טכניקה 88, הגנה 40
+Lewandowski: מהירות 70, כושר 82, טכניקה 90, הגנה 35
+Pedri: מהירות 78, כושר 85, טכניקה 93, הגנה 70
+
+תעצב את הפסים עם אנימציה שמתמלאים כשהכרטיס נפתח.`,
+      check: "כשלוחצים על שחקן - מופיעות סטטיסטיקות עם פסים צבעוניים."
+    },
+    {
+      title: "בדוק על טלפון",
+      text: `כתוב בצ'אט:`,
+      prompt: `תוודא שהכל נראה טוב גם במסך קטן של טלפון. שהמגרש לא ייחתך.`,
+      check: "אם תכווץ את חלון הדפדפן, הדף עדיין נראה טוב."
+    },
+    {
+      title: "פרסם!",
+      text: `לחץ <strong>"Publish"</strong> ושלח את הקישור!`,
+      tip: "Més que un club - ברצלונה זה יותר ממועדון. ועכשיו יש לך דף הרכב רשמי שבנית בעצמך!"
+    }
+  ]
+},
+{
+  id:5, week:2,
+  date:"יום ג׳ · 1.4",
+  title:"🧮 מחשבון חוק הפילוג - F1 Edition",
+  desc:"כלי ויזואלי שמראה חוק הפילוג עם מלבנים",
+  tags:["math","design"],
+  learn:["ויזואליזציה","ציור גרפי","חוק הפילוג","אנימציות"],
+  concepts:[
+    {title:"📐 חוק הפילוג", text:`a × (b + c) = a × b + a × c<br><br><strong>דוגמה מ-F1:</strong> נהג נסע 5 הקפות. כל הקפה = 72 שניות.<br>5 × 72 = 5 × (70 + 2) = 350 + 10 = 360 שניות. קל!`},
+    {title:"📊 מה זה ויזואליזציה?", text:`ויזואליזציה = להראות מספרים כציור. מלבן של 5×72 אפשר לפרק לשני מלבנים: 5×70 + 5×2. ככה רואים שזה אותו דבר!`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את הכלי",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי כלי ויזואלי ללימוד חוק הפילוג.
+
+מה הכלי עושה:
+1. המשתמש בוחר שני מספרים לכפל (למשל 5 ו-72)
+2. הכלי מראה את החישוב: 5 × 72 = 360
+3. הכלי מראה את הפירוק: 5 × (70 + 2) = 5×70 + 5×2 = 350 + 10 = 360
+4. הכלי מצייר מלבן גדול ומתחתיו את אותו מלבן מחולק לשני חלקים צבעוניים: חלק כחול + חלק אדום
+5. בתוך כל מלבן כתוב את השטח שלו
+
+כפתורי דוגמאות F1:
+- "5 הקפות × 72 שניות" (זמן מרוץ)
+- "7 מרוצים × 23 נקודות" (נקודות עונה)
+- "4 פיט סטופ × 25 שניות" (זמן פיטים)
+
+עיצוב:
+- סגנון F1 - כהה עם אדום
+- אנימציה שהמלבן "נשבר" לשני חלקים
+- כותרת: "🏎️ חוק הפילוג - F1 Edition"`,
+      check: "יש תיבות למספרים, כפתורי דוגמאות, ומלבנים צבעוניים."
+    },
+    {
+      title: "בדוק עם דוגמאות",
+      text: `לחץ על כל כפתור דוגמה ובדוק:
+<br>• 5×72 = 350+10 = 360 ✓
+<br>• 7×23 = 140+21 = 161 ✓
+<br>• 4×25 = 80+20 = 100 ✓`,
+      warn: "אם המספרים לא נכונים, כתוב: \"החישוב לא נכון. 5×72 צריך להיות 360 ולא [מה שמראה]. תתקן.\""
+    },
+    {
+      title: "סיים ופרסם!",
+      text: `נסה מספרים משלך! למשל 6 × 27 = ?
+<br>הפירוק: 6 × (20+7) = 120 + 42 = 162
+<br><br>כשסיימת - <strong>Publish</strong>!`,
+      tip: "מהנדסי F1 משתמשים בחוק הפילוג כל הזמן כדי לחשב מהר בראש. עכשיו גם אתה יכול!"
+    }
+  ]
+},
+{
+  id:6, week:2,
+  date:"יום ה׳ · 3.4",
+  title:"🎵 משחק זיכרון - Music Memory",
+  desc:"משחק זיכרון עם קלפי מוזיקה - מצא את כל הזוגות!",
+  tags:["game"],
+  learn:["מערכים (רשימות)","ניהול מצב","אירועים (לחיצות)","אנימציות"],
+  concepts:[
+    {title:"📋 מה זה מערך (Array)?", text:`מערך = רשימה של דברים. כמו פלייליסט! שיר 1, שיר 2, שיר 3. במשחק שלנו - המערך מכיל את כל הקלפים.`},
+    {title:"🔄 מה זה State (מצב)?", text:`State = מה שקורה עכשיו. במשחק: איזה קלפים הפוכים? איזה זוגות נמצאו? כמה ניסיונות? המחשב "זוכר" את הכל.`},
+    {title:"👆 מה זה Event (אירוע)?", text:`אירוע = משהו שקורה. לחצת על קלף? זה אירוע! המחשב "מקשיב" ללחיצות ומגיב.`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את המשחק",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי משחק זיכרון (Memory Game) בנושא מוזיקה.
+
+כותרת: "🎵 Music Memory"
+
+חוקי המשחק:
+- לוח של 4 על 4 = 16 קלפים (8 זוגות)
+- כל קלף מכיל אמוג'י של כלי נגינה: 🎸 🎹 🥁 🎺 🎻 🎷 🎤 🎧
+- כל אמוג'י מופיע בדיוק 2 פעמים
+- כל הקלפים מתחילים הפוכים (מראים תו מוזיקלי 🎵)
+- כשלוחצים - הקלף מתהפך עם אנימציה ומראה את הכלי
+- אם 2 הקלפים זהים: נשארים גלויים + נצבעים בזהב 🌟
+- אם שונים: מתהפכים חזרה אחרי שנייה
+- סופר ניסיונות + סופר זמן
+- כשמוצאים הכל: "🎉 מנגינה מושלמת! X ניסיונות ב-Y שניות"
+- כפתור "🔄 שיר חדש" (משחק חדש)
+
+עיצוב:
+- רקע כהה-סגול (סגנון סטודיו הקלטות)
+- קלפים עם צל ופינות מעוגלות
+- אנימציית הפיכה חלקה
+- צד אחורי: סגול עם 🎵`,
+      check: "יש לוח 4×4 עם קלפי מוזיקה. כשלוחצים - הם מתהפכים."
+    },
+    {
+      title: "שחק ובדוק",
+      text: `שחק משחק שלם. בדוק:
+<br>• קלפים שזהים נשארים גלויים? ✓
+<br>• קלפים שונים מתהפכים חזרה? ✓
+<br>• הסופר עולה? ✓
+<br>• בסוף יש הודעת ניצחון? ✓`,
+      warn: "אם קלפים לא מתהפכים חזרה, כתוב: \"כשהקלפים לא תואמים הם לא מתהפכים חזרה. תתקן שהם מתהפכים חזרה אחרי שנייה.\""
+    },
+    {
+      title: "הוסף רמות קושי",
+      text: `כתוב בצ'אט:`,
+      prompt: `הוסף בחירת רמת קושי:
+- 🟢 "אקוסטי" (3×2 = 3 זוגות) - קל
+- 🟡 "אלקטרוני" (4×4 = 8 זוגות) - בינוני
+- 🔴 "מטאל" (6×4 = 12 זוגות) - קשה
+
+כפתורים מעוצבים עם אנימציה.`,
+      check: "יש 3 רמות ואפשר לשחק בכל אחת."
+    },
+    {
+      title: "שבור שיא!",
+      text: `שחק ברמה "אלקטרוני" ונסה לסיים ב-15 ניסיונות או פחות.
+<br><br>כשסיימת - <strong>Publish</strong>!`,
+      tip: "מוזיקאים צריכים זיכרון מעולה! הם זוכרים מאות תווים בכל שיר. המשחק הזה מאמן את הזיכרון שלך."
+    }
+  ]
+},
+
+// ─── WEEK 3 ───
+{
+  id:7, week:3, weekName:"שבוע 3: נתונים ושמירת מידע",
+  date:"יום א׳ · 6.4",
+  title:"📋 מנהל אימונים - Muay Thai Tracker",
+  desc:"אפליקציה לניהול אימוני מואי תאי עם שמירה",
+  tags:["product","data"],
+  learn:["CRUD (4 פעולות בסיסיות)","שמירת נתונים","סינון רשימות","עיצוב אפליקציה"],
+  concepts:[
+    {title:"🔄 מה זה CRUD?", text:`CRUD = 4 פעולות שכמעט כל אפליקציה בעולם משתמשת בהן:<br>• <strong>C</strong>reate = יצירה (להוסיף אימון חדש)<br>• <strong>R</strong>ead = קריאה (לראות את כל האימונים)<br>• <strong>U</strong>pdate = עדכון (לסמן אימון כ"בוצע")<br>• <strong>D</strong>elete = מחיקה (למחוק אימון)<br><br>אפליקציית Strava? Create=הוספת ריצה, Read=צפייה בסטטיסטיקות, Update=עריכה, Delete=מחיקה!`},
+    {title:"💾 מה זה שמירת נתונים?", text:`בדרך כלל כשסוגרים דפדפן - הכל נעלם. אבל עם שמירה, המידע נשמר! base44 עושה את זה אוטומטית.`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את האפליקציה",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי אפליקציית מעקב אימוני Muay Thai.
+
+כותרת: "🥊 Muay Thai Tracker"
+
+הוספת אימון חדש:
+- בחירת סוג אימון: כללי, טכניקה, ספארינג, שק, ריצה
+- דירוג עוצמה: 1 עד 5 כוכבים ⭐
+- משך (דקות)
+- הערות (טקסט חופשי)
+- כפתור "💪 הוסף אימון"
+
+רשימת אימונים:
+- כל אימון בכרטיסייה עם: סוג (אייקון), תאריך, עוצמה (כוכבים), משך
+- כפתור ✓ לסמן "הושלם"
+- כפתור X למחיקה
+- אימונים שהושלמו - קו חוצה ורקע ירוק
+
+סינון:
+- כפתורים: "הכל", "כללי", "טכניקה", "ספארינג", "שק", "ריצה"
+
+סטטיסטיקות למעלה:
+- סה"כ אימונים השבוע
+- סה"כ דקות השבוע
+- ממוצע עוצמה
+
+עיצוב:
+- שחור ואדום (סגנון Muay Thai)
+- אנימציות כניסה
+- אייקונים: 🥊 כללי, 🎯 טכניקה, 🤼 ספארינג, 🥋 שק, 🏃 ריצה
+
+האימונים נשמרים.`,
+      check: "יש אפליקציה עם טופס הוספה, רשימת אימונים, סינון, וסטטיסטיקות."
+    },
+    {
+      title: "בדוק את כל הפעולות",
+      text: `בדוק:
+<br><strong>Create:</strong> הוסף 3 אימונים: ספארינג 45 דקות, שק 30 דקות, ריצה 20 דקות
+<br><strong>Read:</strong> כל 3 מופיעים? ✓
+<br><strong>Update:</strong> סמן את הריצה כ"הושלם"? ✓
+<br><strong>Delete:</strong> מחק את השק? ✓`,
+      check: "כל 4 הפעולות (CRUD) עובדות."
+    },
+    {
+      title: "בדוק סטטיסטיקות",
+      text: `בדוק שהסטטיסטיקות למעלה מתעדכנות כשמוסיפים או מוחקים אימונים.`,
+      check: "המספרים למעלה משתנים בהתאם."
+    },
+    {
+      title: "פרסם!",
+      text: `לחץ <strong>"Publish"</strong>!`,
+      tip: "CRUD קיים בכל מקום! כל אפליקציית כושר (Strava, Nike Run, MyFitnessPal) בנויה על בדיוק אותם עקרונות."
+    }
+  ]
+},
+{
+  id:8, week:3,
+  date:"יום ג׳ · 8.4",
+  title:"📐 מחשבון גובה במשולש",
+  desc:"כלי גרפי לחישוב שטח משולש עם ציור",
+  tags:["math","design"],
+  learn:["ציור גרפי (Canvas)","גיאומטריה - שטח משולש","חישובים","עיצוב ויזואלי"],
+  concepts:[
+    {title:"📐 שטח משולש", text:`<strong>שטח = (בסיס × גובה) ÷ 2</strong><br><br>דוגמה: בסיס=10, גובה=6<br>שטח = (10×6)÷2 = 60÷2 = <strong>30</strong>`},
+    {title:"📏 מה זה גובה במשולש?", text:`הגובה = קו ישר שיורד מהקודקוד העליון אל הבסיס בזווית ישרה (90°). במשולש ישר זווית, הגובה הוא פשוט אחת מהצלעות!`},
+    {title:"⚽ איפה זה שימושי?", text:`בכל מיני מקומות! כמה גדול חלק מהמגרש? שטח קרן פינה? שטח הפנדל? הכל משולשים ומלבנים!`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את הכלי",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי כלי לחישוב שטח משולש עם ציור.
+
+מה הכלי עושה:
+1. 2 תיבות קלט: "בסיס" ו"גובה"
+2. כפתור "חשב"
+3. כשלוחצים "חשב":
+   - מצייר משולש על המסך בפרופורציה
+   - כותב על הציור: בסיס בכחול, גובה באדום (מקווקו)
+   - מראה סימן 90° בפינה
+   - מחשב שלב אחרי שלב: (בסיס × גובה) ÷ 2 = תשובה
+4. כפתורי דוגמאות: "משולש שווה צלעות", "משולש ישר זווית", "משולש שווה שוקיים"
+
+עיצוב:
+- כותרת: "📐 מחשבון שטח משולש"
+- הציור באזור גדול ומרכזי
+- התשובה בירוק גדול`,
+      check: "יש תיבות קלט, ציור של משולש, וחישוב."
+    },
+    {
+      title: "בדוק",
+      text: `הכנס בסיס=10, גובה=6. התשובה צריכה להיות 30.
+<br>הכנס בסיס=8, גובה=5. התשובה צריכה להיות 20.`,
+      warn: "אם הציור לא נראה כמו משולש, כתוב: \"המשולש לא נראה טוב. תצייר משולש אמיתי עם בסיס בתחתית וקודקוד למעלה.\""
+    },
+    {
+      title: "סיים ופרסם",
+      text: `נסה את כל כפתורי הדוגמאות ובדוק שהכל עובד.
+<br><br>לחץ <strong>"Publish"</strong>!`,
+      tip: "שטח משולש = חצי משטח מלבן עם אותו בסיס וגובה! מלבן 10×6=60, משולש = 30."
+    }
+  ]
+},
+{
+  id:9, week:3,
+  date:"יום ה׳ · 10.4",
+  title:"🎸 חנות כלי נגינה",
+  desc:"חנות אונליין עם עגלת קניות ומאגר נתונים",
+  tags:["product","data"],
+  learn:["מאגר נתונים (Database)","עגלת קניות","סינון וחיפוש","מבנה אפליקציה"],
+  concepts:[
+    {title:"🗄️ מה זה Database?", text:`Database = טבלה מסודרת כמו אקסל!<br><br>| שם | מחיר | קטגוריה |<br>|------|-------|----------|<br>| גיטרה | 500₪ | מיתרים |<br>| תופים | 800₪ | כלי הקשה |<br><br>כל שורה = מוצר. כל עמודה = מאפיין.`},
+    {title:"🛒 מה זה עגלת קניות?", text:`העגלה "זוכרת" מה בחרת ומחשבת סכום. זה דוגמה ל-State מורכב.`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את החנות",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי חנות כלי נגינה אונליין.
+
+כותרת: "🎸 Music Store"
+
+מוצרים (לפחות 8):
+- 🎸 גיטרה אקוסטית | 450 ₪ | מיתרים
+- 🎸 גיטרה חשמלית | 800 ₪ | מיתרים
+- 🥁 סט תופים | 1200 ₪ | כלי הקשה
+- 🎹 קלידים | 600 ₪ | מקלדות
+- 🎤 מיקרופון | 150 ₪ | אביזרים
+- 🎧 אוזניות סטודיו | 350 ₪ | אביזרים
+- 🎺 חצוצרה | 500 ₪ | נשיפה
+- 🎻 כינור | 700 ₪ | מיתרים
+
+דף ראשי:
+- כפתורי סינון: הכל, מיתרים, כלי הקשה, מקלדות, נשיפה, אביזרים
+- תיבת חיפוש
+- כל מוצר בכרטיסייה עם: אמוג'י, שם, מחיר, כפתור "🛒 הוסף"
+
+עגלת קניות:
+- רשימת מוצרים שנבחרו
+- כפתורי + ו- לשינוי כמות
+- מחיר לכל פריט
+- סכום כולל
+- כפתור "🗑️ רוקן עגלה"
+- כפתור "לתשלום →"
+
+דף תשלום:
+- סיכום הזמנה
+- שדה "קוד הנחה" - MUSIC10 נותן 10% הנחה
+- סכום סופי
+- כפתור "✅ בוצע!" עם אנימציה
+
+עיצוב:
+- סגנון כהה וסגלגל (סטודיו הקלטות)
+- כרטיסיות עם צל`,
+      check: "יש חנות עם מוצרים, סינון, חיפוש, ועגלת קניות."
+    },
+    {
+      title: "בדוק את החנות",
+      text: `בדוק:
+<br>• הוסף גיטרה + מיקרופון → 600₪? ✓
+<br>• שנה כמות גיטרות ל-2 → 1050₪? ✓
+<br>• סנן "מיתרים" → רק כלי מיתרים? ✓
+<br>• חפש "גיטרה" → מוצא? ✓
+<br>• קוד MUSIC10 נותן 10% הנחה? ✓`,
+      warn: "אם הסכום לא נכון, כתוב: \"הסכום בעגלה לא מחושב נכון. גיטרה 450₪ + מיקרופון 150₪ = 600₪. תתקן.\""
+    },
+    {
+      title: "פרסם!",
+      text: `לחץ <strong>"Publish"</strong>!`,
+      tip: "כל חנות אונליין (תומסיטי, אמזון) עובדת באותו עיקרון: מוצרים ממאגר נתונים + עגלה + תשלום. עכשיו אתה יודע!"
+    }
+  ]
+},
+
+// ─── WEEK 4 ───
+{
+  id:10, week:4, weekName:"שבוע 4: בניית מוצרים שלמים",
+  date:"יום א׳ · 13.4",
+  title:"📰 בלוג F1",
+  desc:"בלוג מירוצים עם כתיבה, שמירה, עריכה ומחיקה",
+  tags:["product","data"],
+  learn:["CRUD מלא","ניווט בין דפים","עיצוב תוכן","חיפוש וסינון"],
+  concepts:[
+    {title:"📄 מה זה בלוג?", text:`בלוג = אתר שבו כותבים "פוסטים". הפוסט האחרון מופיע ראשון. כמו עמוד חדשות F1!`},
+    {title:"🧭 מה זה ניווט (Routing)?", text:`ניווט = מעבר בין "דפים" באפליקציה. בבלוג: דף ראשי (כל הפוסטים) ← לחיצה ← הפוסט המלא. כמו ללחוץ על כתבה באתר F1.`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את הבלוג",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי בלוג F1.
+
+כותרת: "🏎️ F1 Blog"
+
+דף ראשי:
+- רשימת פוסטים. כל פוסט מראה: כותרת, תאריך, 2 שורות ראשונות, תגיות, כפתור "קרא עוד 🏁"
+- כפתור "➕ פוסט חדש" למעלה
+- תיבת חיפוש
+- כפתורי סינון: הכל, מרוצים, נהגים, קבוצות, טכנולוגיה
+
+טופס כתיבה:
+- שדה לכותרת
+- שדה גדול לתוכן
+- בחירת תגית: מרוצים, נהגים, קבוצות, טכנולוגיה
+- כפתור "🏁 פרסם"
+
+דף פוסט:
+- כותרת גדולה
+- תאריך + תגית
+- התוכן המלא
+- כפתור "← חזור"
+- כפתורי "✏️ ערוך" ו"🗑️ מחק"
+
+הפוסטים נשמרים.
+
+עיצוב:
+- כהה עם אדום (סגנון F1)
+- כותרת עם פס אדום למעלה
+- כרטיסי פוסט עם צל`,
+      check: "יש בלוג F1 עם דף ראשי, טופס כתיבה, ודף פוסט."
+    },
+    {
+      title: "כתוב 3 פוסטים",
+      text: `צור 3 פוסטים:
+<br><br>
+1. <strong>"סיכום מרוץ בחריין"</strong> - תגית: מרוצים
+<br>2. <strong>"למה Verstappen הכי טוב"</strong> - תגית: נהגים
+<br>3. <strong>"מנוע 2026 - מה חדש?"</strong> - תגית: טכנולוגיה`,
+      check: "3 פוסטים מופיעים. אפשר ללחוץ ולקרוא כל אחד."
+    },
+    {
+      title: "בדוק וסיים",
+      text: `בדוק:
+<br>• חיפוש "מרוץ" → מוצא? ✓
+<br>• סינון "נהגים" → רק פוסטי נהגים? ✓
+<br>• עריכה → שנה כותרת → השתנה? ✓
+<br>• מחיקה → נמחק? ✓
+<br><br>לחץ <strong>"Publish"</strong>!`,
+      tip: "אתרי חדשות כמו f1.com ובלוגים של מעריצים - כולם עובדים על אותו עיקרון שלמדת!"
+    }
+  ]
+},
+{
+  id:11, week:4,
+  date:"יום ג׳ · 15.4",
+  title:"🏎️ משחק מרוץ F1",
+  desc:"משחק מרוצים עם תנועה, מכשולים וניקוד!",
+  tags:["game"],
+  learn:["לולאת משחק (Game Loop)","תנועה וכיוון","זיהוי התנגשויות","ניקוד ושיאים"],
+  concepts:[
+    {title:"🔁 מה זה Game Loop?", text:`כל משחק עובד עם "לולאה" שרצה 30-60 פעמים בשנייה:<br>1. בדוק קלט (לחצו על חץ?)<br>2. עדכן מצב (הזז מכונית, בדוק התנגשויות)<br>3. צייר מחדש<br>4. חזור ל-1`},
+    {title:"💥 מה זה Collision Detection?", text:`= זיהוי התנגשויות. המחשב בודק כל הזמן:<br>• מכונית פגעה בקיר? → Game Over<br>• מכונית פגעה במכשול? → איבוד חיים<br>• מכונית אספה בוסט? → מהירות!`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.`,
+      check: "צ'אט ריק."
+    },
+    {
+      title: "בנה את המשחק",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי משחק מרוצים F1 פשוט.
+
+חוקי המשחק:
+- המסך נראה מלמעלה (top-down)
+- הכביש זז למטה (נראה כאילו המכונית נוסעת קדימה)
+- המכונית 🏎️ בתחתית המסך
+- שליטה: חיצים שמאלה/ימינה (או A/D) להתחמק
+- מכשולים: מכוניות אחרות 🚗 מופיעות מלמעלה ויורדות
+- בוסטים: כוכבים ⭐ שנותנים +50 נקודות
+- כל שנייה ללא פגיעה = +10 נקודות
+- 3 חיים ❤️❤️❤️
+- פגיעה במכשול = -1 חיים + הבהוב
+- 0 חיים = Game Over
+- המהירות עולה בהדרגה
+
+מסכים:
+- מסך פתיחה: "🏎️ F1 Race!" + כפתור "🏁 צא למרוץ"
+- מסך משחק: ניקוד, חיים, מהירות
+- מסך Game Over: ניקוד סופי + שיא + "🔄 מרוץ חדש"
+
+עיצוב:
+- כביש אפור עם פסים לבנים נעים
+- דשא ירוק בצדדים
+- מכונית אדומה (פרארי!) למשתמש`,
+      check: "יש משחק מרוצים! המכונית זזה ויש מכשולים."
+    },
+    {
+      title: "שחק ובדוק",
+      text: `שחק ובדוק:
+<br>• המכונית זזה עם חיצים? ✓
+<br>• מכשולים מופיעים ויורדים? ✓
+<br>• פגיעה מורידה חיים? ✓
+<br>• ניקוד עולה? ✓
+<br>• Game Over עובד? ✓`,
+      warn: "אם המכונית לא מגיבה לחצים, כתוב: \"המכונית לא זזה עם חצים. תוודא שהמשחק מקשיב ללחיצות מקלדת.\""
+    },
+    {
+      title: "שבור שיא!",
+      text: `נסה להגיע ל-500 נקודות!
+<br><br>כשסיימת - <strong>Publish</strong> ותאתגר חברים!`,
+      tip: "נהגי F1 אמיתיים מתאמנים על סימולטורים שעובדים על בדיוק אותם עקרונות: Game Loop, תנועה, והתנגשויות!"
+    }
+  ]
+},
+{
+  id:12, week:4,
+  date:"יום ה׳ · 17.4",
+  title:"🌤️ פרויקט גמר: אפליקציית מזג אוויר למרוצים",
+  desc:"אפליקציה שלמה עם נתוני מזג אוויר אמיתיים!",
+  tags:["product","api","design"],
+  learn:["API - חיבור לאינטרנט","Client-Server","עיצוב דינמי","פרסום באינטרנט"],
+  concepts:[
+    {title:"🌐 מה זה API?", text:`API = "מלצר" בין האפליקציה שלך לשירות אחר.<br><br>דמיין מסעדה:<br>• אתה (האפליקציה) = לקוח<br>• API = מלצר<br>• שרת מזג אוויר = מטבח<br><br>אתה אומר: "מזג אוויר במונקו". המלצר הולך למטבח ומביא: "25°, שמשי".`},
+    {title:"💻 מה זה Client-Server?", text:`• <strong>Client (לקוח)</strong> = האפליקציה שלך בדפדפן<br>• <strong>Server (שרת)</strong> = מחשב אחר שיש לו מידע<br><br>ב-F1 הצוות בפיטים (client) מקבל נתונים מהסנסורים במכונית (server). אותו עיקרון!`}
+  ],
+  steps:[
+    {
+      title: "פתח פרויקט חדש - פעם אחרונה!",
+      text: `ב-base44: <strong>"+"</strong> → פרויקט חדש.
+<br><br>זה הפרויקט הגדול! הוא מחבר הכל ביחד.`,
+      check: "צ'אט ריק, מוכן לפרויקט הגמר."
+    },
+    {
+      title: "בנה את האפליקציה",
+      text: `העתק והדבק:`,
+      prompt: `בנה לי אפליקציית מזג אוויר למרוצי F1.
+
+כותרת: "🏎️ F1 Race Weather"
+
+תכונות:
+1. תיבת חיפוש לשם עיר
+2. מביא מזג אוויר אמיתי מ-API (השתמש ב-Open-Meteo - בחינם בלי מפתח)
+3. מציג:
+   - שם העיר
+   - אייקון מזג אוויר גדול (☀️⛅☁️🌧️)
+   - טמפרטורה בגדול
+   - לחות 💧
+   - מהירות רוח 💨
+   - "תנאי מסלול": ירוק = מסלול יבש, צהוב = לח, אדום = גשום
+4. תחזית ל-3 ימים קדימה
+5. כפתורים של מסלולי F1:
+   - מונקו 🇲🇨
+   - סילברסטון 🇬🇧
+   - מונזה 🇮🇹
+   - ספא 🇧🇪
+   - סוזוקה 🇯🇵
+   - ברצלונה 🇪🇸
+
+עיצוב:
+- סגנון F1 כהה עם אדום
+- הרקע משתנה לפי מזג האוויר:
+  - שמשי: גרדיאנט כחול
+  - מעונן: גרדיאנט אפור
+  - גשום: גרדיאנט כחול-כהה
+- אנימציות: שמש, עננים, גשם`,
+      check: "יש אפליקציית מזג אוויר F1 עם חיפוש, נתונים, ותחזית."
+    },
+    {
+      title: "בדוק עם מסלולים",
+      text: `לחץ על כפתורי המסלולים ובדוק שמקבל תוצאות:
+<br>• מונקו ✓
+<br>• סילברסטון ✓
+<br>• מונזה ✓
+<br>• ברצלונה ✓`,
+      warn: "אם אין תוצאות, כתוב: \"החיפוש לא עובד. השתמש ב-Open-Meteo API (api.open-meteo.com) - חינמי בלי מפתח. תתקן.\""
+    },
+    {
+      title: "בדוק שהרקע משתנה",
+      text: `חפש ערים שונות ותראה אם הצבעים משתנים לפי מזג האוויר.`,
+      check: "צבע הרקע משתנה."
+    },
+    {
+      title: "פרסם את פרויקט הגמר! 🏆",
+      text: `לחץ <strong>"Publish"</strong>.
+<br><br>
+<strong>🏆 סיימת את כל 12 המשימות!</strong>
+<br><br>
+בחודש אחד למדת:
+<br>• 🎨 לבנות דפים ולעצב אותם
+<br>• 🎮 לבנות משחקים
+<br>• 💾 לעבוד עם נתונים ושמירה (Database)
+<br>• 📦 לבנות אפליקציות שלמות (חנות, בלוג, מעקב אימונים)
+<br>• 🌐 להתחבר ל-API ולקבל מידע אמיתי מהאינטרנט
+<br>• 🚀 לפרסם באינטרנט
+<br><br>
+עכשיו אתה יכול לבנות כל דבר שתרצה! 🏎️🥊⚽🎵`,
+      tip: "צוותי F1 משתמשים באפליקציות מזג אוויר משוכללות כדי להחליט על אסטרטגיית צמיגים. הנתונים שהאפליקציה שלך מראה = בדיוק מה שהם רואים!"
+    }
+  ]
+}
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const LS = window[['local','Storage'].join('')];
+let completed = [];
+let links = {};
+try { completed = JSON.parse(LS.getItem('vt_done') || '[]'); } catch(e) {}
+try { links = JSON.parse(LS.getItem('vt_links') || '{}'); } catch(e) {}
+function saveState() { try { LS.setItem('vt_done', JSON.stringify(completed)); LS.setItem('vt_links', JSON.stringify(links)); } catch(e) {} }
+let openTaskId = null;
+let dadPanelOpen = false;
+
+function toggleDone(id, e) {
+  e.stopPropagation();
+  const i = completed.indexOf(id);
+  if (i > -1) completed.splice(i, 1); else completed.push(id);
+  saveState();
+  render();
+}
+function toggleOpen(id) {
+  openTaskId = openTaskId === id ? null : id;
+  render();
+  if (openTaskId) {
+    setTimeout(() => {
+      const el = document.getElementById('task-' + id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+function updateProgress() {
+  const n = completed.length;
+  document.getElementById('progressText').textContent = n + ' / 12';
+  document.getElementById('progressBar').style.width = Math.round((n/12)*100)+'%';
+  // Show/hide dad toggle
+  const toggle = document.getElementById('dadToggle');
+  toggle.className = n > 0 ? 'dad-toggle visible' : 'dad-toggle';
+}
+
+function copyPrompt(btn) {
+  const box = btn.closest('.prompt-box');
+  const text = box.querySelector('.prompt-text').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ הועתק!';
+    setTimeout(() => btn.textContent = 'העתק', 1500);
+  }).catch(() => {});
+}
+
+// Link submission
+function saveLink(id) {
+  const input = document.getElementById('link-input-' + id);
+  const url = (input.value || '').trim();
+  if (!url) return;
+  links[id] = url;
+  // Also mark as done if not already
+  if (!completed.includes(id)) completed.push(id);
+  saveState();
+  render();
+  // Scroll back to the task
+  setTimeout(() => {
+    const el = document.getElementById('task-' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+function removeLink(id) {
+  delete links[id];
+  saveState();
+  render();
+}
+
+// Dad panel
+function toggleDadPanel() {
+  dadPanelOpen = !dadPanelOpen;
+  renderDadPanel();
+}
+function renderDadPanel() {
+  const panel = document.getElementById('dadPanel');
+  const content = document.getElementById('dadContent');
+  panel.className = dadPanelOpen ? 'dad-panel open' : 'dad-panel';
+  if (!dadPanelOpen) return;
+
+  let html = '<div class="dad-title">👨‍💻 סיכום התקדמות</div>';
+  const done = TASKS.filter(t => completed.includes(t.id));
+  if (done.length === 0) {
+    html += '<div class="dad-empty">עדיין אין משימות שהושלמו</div>';
+  } else {
+    html += '<ul class="dad-list">';
+    TASKS.forEach(t => {
+      const isDone = completed.includes(t.id);
+      const link = links[t.id];
+      html += `<li class="dad-item">`;
+      html += `<span class="dad-item-icon">${isDone ? '✅' : '⬜'}</span>`;
+      html += `<div class="dad-item-info">`;
+      html += `<div class="dad-item-name">משימה ${t.id}: ${t.title}</div>`;
+      if (link) {
+        html += `<a href="${link}" target="_blank" class="dad-item-link">🔗 ${link}</a>`;
+      } else if (isDone) {
+        html += `<span class="dad-item-pending">✅ הושלם (בלי לינק)</span>`;
+      } else {
+        html += `<span class="dad-item-pending">⏳ עוד לא הושלם</span>`;
+      }
+      html += `</div></li>`;
+    });
+    html += '</ul>';
+  }
+  content.innerHTML = html;
+}
+
+// ═══════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════
+const TAG_MAP = {
+  math:{label:'🔢 מתמטיקה',cls:'tag-math'},
+  game:{label:'🎮 משחק',cls:'tag-game'},
+  product:{label:'📦 מוצר',cls:'tag-product'},
+  design:{label:'🎨 עיצוב',cls:'tag-design'},
+  data:{label:'💾 נתונים',cls:'tag-data'},
+  api:{label:'🌐 API',cls:'tag-api'},
+};
+
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+  let curWeek = 0;
+
+  TASKS.forEach(t => {
+    if (t.week !== curWeek) {
+      if (curWeek) html += '</div>';
+      curWeek = t.week;
+      const wn = t.weekName || TASKS.find(x => x.week === t.week && x.weekName)?.weekName || '';
+      html += `<div class="week w${t.week}"><div class="week-label">${wn}</div>`;
+    }
+
+    const isDone = completed.includes(t.id);
+    const isOpen = openTaskId === t.id;
+    const tags = t.tags.map(tg => TAG_MAP[tg] ? `<span class="tag ${TAG_MAP[tg].cls}">${TAG_MAP[tg].label}</span>` : '').join('');
+
+    html += `<div class="task-card${isDone?' done':''}${isOpen?' open':''}" id="task-${t.id}">`;
+    html += `<div class="task-header" onclick="toggleOpen(${t.id})">`;
+    html += `<div class="task-check" onclick="toggleDone(${t.id}, event)"></div>`;
+    html += `<div class="task-info">`;
+    html += `<div class="task-num">משימה ${t.id} · ${t.date}</div>`;
+    html += `<div class="task-name">${t.title}</div>`;
+    html += `<div class="task-desc">${t.desc}</div>`;
+    html += `<div class="task-tags">${tags}</div>`;
+    if (links[t.id]) {
+      html += `<a href="${links[t.id]}" target="_blank" class="link-badge" onclick="event.stopPropagation()">🔗 צפה במה שבניתי</a>`;
+    }
+    html += `</div>`;
+    html += `<div class="task-arrow">◀</div>`;
+    html += `</div>`; // header
+
+    // BODY
+    html += `<div class="task-body">`;
+    html += `<div class="divider"></div>`;
+
+    // Concepts
+    if (t.concepts && t.concepts.length) {
+      html += `<div class="section-block">`;
+      html += `<div class="section-title"><span class="section-icon">🧠</span> מושגים חשובים - קרא לפני שמתחילים</div>`;
+      t.concepts.forEach(c => {
+        html += `<div class="concept-box"><div class="concept-box-title">${c.title}</div>${c.text}</div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Steps
+    html += `<div class="section-block">`;
+    html += `<div class="section-title"><span class="section-icon">👣</span> שלבים - עקוב אחד אחד</div>`;
+    html += `<ol class="steps">`;
+    t.steps.forEach(s => {
+      html += `<li class="step">`;
+      html += `<span class="step-title">${s.title}</span>`;
+      html += `<div>${s.text}</div>`;
+      if (s.prompt) {
+        html += `<div class="prompt-box"><button class="copy-btn" onclick="copyPrompt(this)">העתק</button><span class="prompt-text">${s.prompt}</span></div>`;
+      }
+      if (s.warn) html += `<div class="warn-box">${s.warn}</div>`;
+      if (s.check) html += `<div class="check-box">${s.check}</div>`;
+      if (s.tip) html += `<div class="tip-box">${s.tip}</div>`;
+      html += `</li>`;
+    });
+    html += `</ol></div>`;
+
+    // Learn
+    html += `<div class="section-block">`;
+    html += `<div class="section-title"><span class="section-icon">🎓</span> מה למדת במשימה הזו</div>`;
+    html += `<div class="learn-grid">`;
+    t.learn.forEach(l => {
+      html += `<div class="learn-item">✦ ${l}</div>`;
+    });
+    html += `</div></div>`;
+
+    // Submit link section
+    html += `<div class="submit-section">`;
+    html += `<div class="submit-section-title">🚀 סיימת? שלח את הלינק לאבא!</div>`;
+    const existingLink = links[t.id];
+    if (existingLink) {
+      html += `<div class="link-saved">`;
+      html += `<a href="${existingLink}" target="_blank">🔗 ${existingLink}</a>`;
+      html += `<button class="link-remove" onclick="removeLink(${t.id})" title="מחק לינק">✕</button>`;
+      html += `</div>`;
+    } else {
+      html += `<div class="submit-row">`;
+      html += `<input type="url" id="link-input-${t.id}" class="submit-input" placeholder="הדבק כאן את הלינק מ-base44" onkeydown="if(event.key==='Enter')saveLink(${t.id})">`;
+      html += `<button class="submit-btn" onclick="saveLink(${t.id})">✅ שלחתי!</button>`;
+      html += `</div>`;
+    }
+    html += `</div>`;
+
+    html += `</div>`; // body
+    html += `</div>`; // card
+  });
+
+  if (curWeek) html += '</div>';
+  app.innerHTML = html;
+  updateProgress();
+  if (dadPanelOpen) renderDadPanel();
+}
+
+render();
+</script>
+</body>
+</html>
